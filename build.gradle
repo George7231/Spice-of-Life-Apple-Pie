@@ -1,6 +1,7 @@
+// Modified 2026-12-20 to package release notices and use the Forge Maven endpoint.
 buildscript {
 	repositories {
-		maven { url = 'https://files.minecraftforge.net/maven' }
+		maven { url = 'https://maven.minecraftforge.net' }
 		jcenter()
 		mavenCentral()
 	}
@@ -138,6 +139,7 @@ dependencies {
 
 // Example for how to get properties into the manifest for reading by the runtime..
 jar {
+    from('LICENSE.txt', 'NOTICE.txt')
 	manifest {
 		attributes([
 			"Specification-Title": "solapplepie",
