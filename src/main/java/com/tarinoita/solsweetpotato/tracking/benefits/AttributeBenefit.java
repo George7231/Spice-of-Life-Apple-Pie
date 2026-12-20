@@ -1,3 +1,4 @@
+// Modified 2026-12-20 to fix food bonuses stacking across restarts.
 package com.tarinoita.solsweetpotato.tracking.benefits;
 
 import com.tarinoita.solsweetpotato.ConfigHandler;
@@ -63,7 +64,7 @@ public final class AttributeBenefit extends Benefit {
         }
 
         attr.removeModifier(modifier);
-        // Food benefits are recalculated on login. Persisting them leaves old UUIDs after a restart.
+        // Food bonuses are recalculated when the player logs in.
         attr.addTransientModifier(modifier);
 
         if (isMaxHealth && !ConfigHandler.isFirstAid) {

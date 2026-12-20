@@ -1,3 +1,4 @@
+// Modified 2026-12-20 to fix food bonuses stacking across restarts.
 package com.tarinoita.solsweetpotato.tracking.benefits;
 
 import com.tarinoita.solsweetpotato.ConfigHandler;
@@ -71,8 +72,11 @@ public class BenefitsHandler {
 
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        Player player = event.getEntity();
+        LegacyHealthCleanup.removeSavedBonuses(player);
         updatePlayer(event);
-        CapabilityHandler.syncFoodList(event.getEntity());
+        CapabilityHandler.syncFoodList(player);
+        LegacyHealthCleanup.clampAfterRefresh(player);
     }
 
     @SubscribeEvent
