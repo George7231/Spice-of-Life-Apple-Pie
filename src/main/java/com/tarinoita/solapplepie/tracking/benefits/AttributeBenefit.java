@@ -1,3 +1,4 @@
+// Modified 2026-12-20 to fix food bonuses stacking across restarts.
 package com.tarinoita.solapplepie.tracking.benefits;
 
 import com.tarinoita.solapplepie.ConfigHandler;
@@ -62,7 +63,8 @@ public final class AttributeBenefit extends Benefit {
         }
 
         attr.removeModifier(modifier);
-        attr.addPermanentModifier(modifier);
+        // Food bonuses are recalculated when the player logs in.
+        attr.addTransientModifier(modifier);
 
         if (isMaxHealth && !ConfigHandler.isFirstAid) {
             // increase current health proportionally

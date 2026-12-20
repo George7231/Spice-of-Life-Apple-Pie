@@ -1,3 +1,4 @@
+// Modified 2026-12-20 to fix food bonuses stacking across restarts.
 package com.tarinoita.solapplepie.tracking.benefits;
 
 import com.tarinoita.solapplepie.ConfigHandler;
@@ -69,8 +70,11 @@ public class BenefitsHandler {
 
     @SubscribeEvent
     public static void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        Player player = event.getPlayer();
+        LegacyHealthCleanup.removeSavedBonuses(player);
         updatePlayer(event);
-        CapabilityHandler.syncFoodList(event.getPlayer());
+        CapabilityHandler.syncFoodList(player);
+        LegacyHealthCleanup.clampAfterRefresh(player);
     }
 
     @SubscribeEvent

@@ -1,0 +1,3 @@
+Spice of Life: Apple Pie Edition | LGPL 2.1 | See LICENSE.txt and README.md for original license and credits.
+Fork https://github.com/George7231/Spice-of-Life-Apple-Pie branch 1.18, upstream https://github.com/txnimc/Spice-of-Life-Apple-Pie
+2026-12-20: Modified AttributeBenefit.java and BenefitsHandler.java and added LegacyHealthCleanup.java to prevent stacking and migrate saved health bonuses. Modified build.gradle for Forge Maven and release notices.
